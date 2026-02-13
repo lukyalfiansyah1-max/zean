@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine Zean 💘</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #ffc0cb, #ffe4ec);
+  text-align: center;
+  overflow: hidden;
+}
+.container {
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+h1 {
+  color: #ff1493;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  max-width: 350px;
+  margin: 20px auto;
+}
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 15px;
+  margin: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.btn1 { background: #ff69b4; color: white; }
+.btn2 { background: #ffb6c1; color: white; }
+.bear {
+  font-size: 70px;
+  margin-top: 20px;
+}
+.foto-zean {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-top: 20px;
+  border: 5px solid white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+footer {
+  margin-top: 20px;
+  color: #ff1493;
+  font-size: 14px;
+}
+.heart {
+  position: fixed;
+  top: -10px;
+  animation: fall 5s linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  
+  <!-- FOTO ZEAn -->
+  <!-- GANTI link-foto.jpg dengan foto Zean kamu -->
+  <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAYGBgYHBgcICAcKCwoLCg8ODAwODxYQERAREBYiFRkVFRkVIh4kHhweJB42KiYmKjY+...TRUNCATED_FOR_BREVITY..." alt="Foto Zean" style="width:250px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.2);margin-top:20px;">
+  <h1>💘 Happy Valentine Zean 💘</h1>
+  <p>Website kecil ini dibuat khusus buat Zean yang paling spesial 🤍</p>
+
+  <div class="card">
+    <p id="question"></p>
+    <p id="answer" style="color:#ff1493; font-weight:bold;"></p>
+    <button class="btn1" onclick="showAnswer()">Lihat Jawaban 💌</button>
+    <button class="btn2" onclick="nextQuestion()">Soal Berikutnya 💕</button>
+  </div>
+
+  <div class="bear">🐻‍❄️💞🐻</div>
+  <p>Kita kaya beruang couple yang selalu bareng selamanya 🧸💗</p>
+
+  <button onclick="loveExplosion()" style="background:#ff1493;color:white;">Aku Sayang Zean ❤️</button>
+
+  <footer>Dibuat dengan cinta ❤️ khusus untuk Zean</footer>
+</div>
+
+<script>
+const questions = [
+  { q: "Kalau Zean jadi bintang, Zean bakal jadi apa?", a: "Bintang paling terang di hidup aku 💖" },
+  { q: "Kenapa aku suka senyum sendiri tiap hari?", a: "Karena aku lagi mikirin Zean terus 🥰" },
+  { q: "Apa yang lebih manis dari coklat Valentine?", a: "Zean pastinyaaa 🍫💕" },
+  { q: "Kalau dunia lagi jahat sama Zean, siapa yang bakal selalu ada?", a: "Aku. Selalu. Tanpa tapi 🤍" }
+];
+
+let finished = false;
+
+let current = 0;
+
+function loadQuestion() {
+  document.getElementById("question").innerText = questions[current].q;
+  document.getElementById("answer").innerText = "";
+}
+
+function showAnswer() {
+  document.getElementById("answer").innerText = questions[current].a;
+}
+
+function nextQuestion() {
+  if(current < questions.length - 1) {
+    current++;
+    loadQuestion();
+  } else {
+    finished = true;
+    document.getElementById("question").innerText = "🎉 Yeay Zean udah selesai semuanya! 🎉";
+    document.getElementById("answer").innerText = "Makasih yaa udah jawab semua tebak-tebakan ini 🤍 Aku harap Zean selalu bahagia, dan aku bakal selalu ada buat Zean 💕";
+    document.querySelector(".btn2").style.display = "none";
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+function loveExplosion() {
+  for(let i = 0; i < 30; i++) {
+    createHeart();
+  }
+}
+
+setInterval(createHeart, 600);
+loadQuestion();
+</script>
+
+</body>
+</html>
